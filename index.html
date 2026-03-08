@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<!-- MOBILE VIEWPORT -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Official Surina Appreciation Portal</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:"Comic Sans MS",cursive;
+background:linear-gradient(#ffe6f2,#ffd6e7);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+padding:20px;
+box-sizing:border-box;
+}
+
+/* fade animation */
+
+.fade{
+animation:fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(10px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+.portal{
+max-width:650px;
+width:100%;
+padding:20px;
+}
+
+h1{
+color:#ff2e82;
+font-size:2.8rem;
+}
+
+p{
+font-size:1.2rem;
+}
+
+button{
+padding:14px 28px;
+font-size:1.1rem;
+border:none;
+border-radius:30px;
+background:#ff4da6;
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+/* flowers */
+
+.flower{
+position:absolute;
+font-size:26px;
+pointer-events:none;
+transition:transform 0.4s;
+}
+
+/* graph */
+
+.graph{
+margin-top:30px;
+width:320px;
+max-width:90%;
+margin-left:auto;
+margin-right:auto;
+}
+
+.bar{
+height:30px;
+margin:12px 0;
+border-radius:12px;
+line-height:30px;
+padding-left:10px;
+color:white;
+font-weight:bold;
+}
+
+.bar.small{
+width:35%;
+background:#bbb;
+}
+
+.bar.big{
+width:100%;
+background:#ff4da6;
+}
+
+/* confetti */
+
+.confetti{
+position:absolute;
+font-size:20px;
+pointer-events:none;
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width:600px){
+
+h1{
+font-size:1.9rem;
+}
+
+p{
+font-size:1rem;
+}
+
+button{
+font-size:1rem;
+padding:12px 22px;
+}
+
+.bar{
+font-size:0.9rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="portal fade" id="content">
+
+<h1>🌸 Official Surina Appreciation Portal 🌸</h1>
+
+<p>🚨 International Women's Day Special Report</p>
+
+<p>
+Researchers have discovered an extraordinary woman named <b>Surina</b>.
+</p>
+
+<button onclick="startInvestigation()">
+Begin Official Investigation
+</button>
+
+</div>
+
+<!-- Background music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6fdfc1686a.mp3?filename=romantic-piano-11195.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* compliments */
+
+const compliments=[
+"Scientists confirm Surina improves everyone's day.",
+"Surina's smile has been classified as a natural wonder.",
+"Global happiness rises 12% when Surina enters a room.",
+"Experts agree Surina has elite kindness stats.",
+"Surina's laugh has been proven contagious.",
+"Breaking news: Surina is officially amazing.",
+"Surina's style rating: 11/10.",
+"Surina makes the world a better place.",
+"Researchers note: Surina = elite human.",
+"Boyfriend happiness index: extremely high."
+]
+
+let appreciationLevel=0
+
+/* fade helper */
+function fadeContent(html){
+const content=document.getElementById("content")
+content.style.opacity=0
+setTimeout(()=>{
+content.innerHTML=html
+content.classList.add("fade")
+content.style.opacity=1
+},200)
+}
+
+/* start investigation & music */
+
+function startInvestigation(){
+
+// start music
+const music=document.getElementById("bgMusic")
+music.volume=0
+music.play()
+
+// fade in volume
+let vol=0
+const fadeIn=setInterval(()=>{
+  if(vol<0.3){ // gentle volume
+    vol+=0.01
+    music.volume=vol
+  }else{
+    clearInterval(fadeIn)
+  }
+},100)
+
+fadeContent(`
+
+<h1>🔬 Analyzing Surina...</h1>
+
+<p>Scanning kindness levels...</p>
+<p>Evaluating smile brightness...</p>
+<p>Running awesomeness diagnostics...</p>
+
+`)
+
+setTimeout(loadPortal,2200)
+}
+
+function loadPortal(){
+fadeContent(`
+
+<h1>🔬 Surina Research Database</h1>
+
+<p><b>Subject:</b> Surina</p>
+
+<p>
+<b>Appreciation Level:</b>
+<span id="level">0%</span>
+</p>
+
+<p id="compliment">
+Click the button to reveal research findings.
+</p>
+
+<button onclick="generateCompliment()">
+Generate Surina Fact
+</button>
+
+`)
+}
+
+/* compliment generator */
+
+function generateCompliment(){
+const text=compliments[Math.floor(Math.random()*compliments.length)]
+document.getElementById("compliment").innerText=text
+
+appreciationLevel+=20
+if(appreciationLevel>100) appreciationLevel=100
+document.getElementById("level").innerText=appreciationLevel+"%"
+
+if(appreciationLevel===100){
+setTimeout(showFinal,700)
+}
+}
+
+/* confetti */
+
+function launchConfetti(){
+for(let i=0;i<120;i++){
+const c=document.createElement("div")
+c.className="confetti"
+c.innerText=["🌸","💖","✨","🎉"][Math.floor(Math.random()*4)]
+
+c.x=Math.random()*window.innerWidth
+c.y=-20
+c.vy=Math.random()*3+2
+c.vx=(Math.random()-0.5)*2
+
+document.body.appendChild(c)
+
+function fall(){
+c.x+=c.vx
+c.y+=c.vy
+c.style.left=c.x+"px"
+c.style.top=c.y+"px"
+if(c.y<window.innerHeight){
+requestAnimationFrame(fall)
+}else{
+c.remove()
+}
+}
+fall()
+}
+}
+
+/* final page */
+
+function showFinal(){
+fadeContent(`
+<h1>👑 Appreciation Complete 👑</h1>
+
+<p>Surina has officially been classified as:</p>
+
+<h2>✨ Absolutely Amazing ✨</h2>
+
+<p>Scientific comparison results:</p>
+
+<div class="graph">
+
+<div class="bar small">
+Average
+</div>
+
+<div class="bar big">
+Surina
+</div>
+
+</div>
+
+<p style="margin-top:20px">
+Official conclusion: humanity should strive to be more like Surina.
+</p>
+
+<p style="margin-top:10px">
+Happy International Women's Day 🌸
+</p>
+`)
+
+launchConfetti()
+}
+
+/* drifting flowers */
+
+const flowers=[]
+let flowerCount = window.innerWidth < 600 ? 12 : 25
+
+function createFlower(){
+const flower=document.createElement("div")
+flower.className="flower"
+flower.innerText="🌸"
+flower.x=Math.random()*window.innerWidth
+flower.y=Math.random()*window.innerHeight
+flower.vx=(Math.random()-0.5)*0.3
+flower.vy=(Math.random()-0.5)*0.3
+flower.rotation=Math.random()*360
+flower.spin=(Math.random()-0.5)*0.5
+document.body.appendChild(flower)
+flowers.push(flower)
+}
+
+for(let i=0;i<flowerCount;i++) createFlower()
+
+function animateFlowers(){
+flowers.forEach(f=>{
+f.x+=f.vx
+f.y+=f.vy
+f.rotation+=f.spin
+if(f.x<0||f.x>window.innerWidth)f.vx*=-1
+if(f.y<0||f.y>window.innerHeight)f.vy*=-1
+f.style.left=f.x+"px"
+f.style.top=f.y+"px"
+f.style.transform="rotate("+f.rotation+"deg)"
+})
+requestAnimationFrame(animateFlowers)
+}
+animateFlowers()
+
+/* cursor avoidance */
+
+document.addEventListener("mousemove",e=>{
+flowers.forEach(f=>{
+const dx=e.clientX-f.x
+const dy=e.clientY-f.y
+const dist=Math.sqrt(dx*dx+dy*dy)
+if(dist<120){
+f.x-=dx*0.05
+f.y-=dy*0.05
+}
+})
+})
+
+</script>
+
+</body>
+</html>
